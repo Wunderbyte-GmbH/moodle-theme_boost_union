@@ -59,6 +59,9 @@ if ($activitynavigation == THEME_BOOST_UNION_SETTING_SELECT_YES) {
 // Add block button in editing mode.
 $addblockbutton = $OUTPUT->addblockbutton();
 
+user_preference_allow_ajax_update('drawer-open-index', PARAM_BOOL);
+user_preference_allow_ajax_update('drawer-open-block', PARAM_BOOL);
+
 if (isloggedin()) {
     $courseindexopen = (get_user_preferences('drawer-open-index', true) == true);
 
@@ -110,6 +113,9 @@ if (!$courseindex) {
     $courseindexopen = false;
 }
 
+$blocksfullwidth = $OUTPUT->blocks('fullwidth-top');
+$hasfullwidthblocks = (strpos($blockshtml, 'data-block=') !== false || !empty($addblockbutton));
+
 $forceblockdraweropen = $OUTPUT->firstview_fakeblocks();
 
 $secondarynavigation = false;
@@ -157,6 +163,8 @@ $templatecontext = [
     'output' => $OUTPUT,
     'sidepreblocks' => $blockshtml,
     'hasblocks' => $hasblocks,
+    'blocksfullwidth' => $blocksfullwidth,
+    'hasfullwidthblocks' => $hasfullwidthblocks,
     'bodyattributes' => $bodyattributes,
     'courseindexopen' => $courseindexopen,
     'blockdraweropen' => $blockdraweropen,

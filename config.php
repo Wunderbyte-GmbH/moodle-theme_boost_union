@@ -18,7 +18,7 @@
  * Theme Boost Union - Theme config
  *
  * @package    theme_boost_union
- * @copyright  2022 Alexander Bias, lern.link GmbH <alexander.bias@lernlink.de>
+ * @copyright  2022 Moodle an Hochschulen e.V. <kontakt@moodle-an-hochschulen.de>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -54,6 +54,7 @@ $THEME->scss = function($theme) {
     return theme_boost_union_get_main_scss_content($theme);
 };
 
+// 17.11 Overwrite Theme layouts for section fullwidth top
 $THEME->layouts = [
     // Most backwards compatible layout without the blocks.
     'base' => [
